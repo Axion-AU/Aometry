@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   aometry:
     build: .
@@ -18,7 +16,13 @@ services:
       - ./logs:/usr/src/app/logs
     networks:
       - docker_default
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:$${WEBUI_PORT:-3000}/api/status || wget -q -O /dev/null http://127.0.0.1:$${WEBUI_PORT:-3000}/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
 networks:
   docker_default:
-    external: true
+    name: docker_default
