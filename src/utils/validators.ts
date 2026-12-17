@@ -1,4 +1,5 @@
-import { ChatInputCommandInteraction, PermissionResolvable, GuildMember } from 'discord.js'
+import { GuildMember } from 'discord.js'
+import type { ChatInputCommandInteraction, PermissionResolvable } from 'discord.js'
 
 export function isValidUrl (string: string): boolean {
   try {
